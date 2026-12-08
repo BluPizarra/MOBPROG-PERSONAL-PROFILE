@@ -10,7 +10,7 @@
 
 ## Overview
 
-A responsive multi-page developer portfolio SPA featuring a desktop side navigation rail with direct `mailto:` contact, a compact icon-only mobile menu trigger, persistent monochrome Light/Dark mode switching, dynamic GitHub contribution and repository sync, six downloadable academic research papers, eighteen verified certifications with preview cards and LinkedIn verification links, a clean seven-item hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated email composer, and a lower-right Back to Top + FAQ Ask Bot dock.
+A responsive multi-page developer portfolio SPA featuring a desktop side navigation rail with direct `mailto:` contact, a compact icon-only mobile menu trigger, persistent monochrome Light/Dark mode switching, dynamic GitHub contribution and repository sync, six downloadable academic research papers, eighteen verified certifications with preview cards and LinkedIn verification links, a clean eight-item hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated email composer, and a lower-right Back to Top + FAQ Ask Bot dock.
 
 ## Features
 

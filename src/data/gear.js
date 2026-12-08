@@ -112,6 +112,24 @@ export const GEAR_ITEMS = [
     referenceUrl: 'https://support.apple.com/en-ph/111840',
   },
   {
+    id: 'ugreen-lp452s',
+    name: 'UGREEN Smart Stylus Pen',
+    modelCode: 'LP452S · 90915',
+    category: 'Tablet & Notes',
+    image: 'gear/ugreen-lp452s.jpg',
+    width: 800,
+    height: 800,
+    summary:
+      'Active iPad stylus paired with my iPad for lecture annotation, wireframing, and digital diagramming.',
+    specs: [
+      'Tilt Sensitivity & Palm Rejection',
+      'Magnetic Attachment & Bluetooth 5.0',
+      '1.6mm Replaceable Fine Nib',
+      'USB-C Fast Charge (30m) & 12h Battery',
+    ],
+    referenceUrl: 'https://ugreennorthedsa.ph/item/lp452s-90915',
+  },
+  {
     id: 'ugreen-pb579',
     name: 'UGREEN MagFlow Air 10000mAh',
     modelCode: 'PB579 / SKU 16884',
