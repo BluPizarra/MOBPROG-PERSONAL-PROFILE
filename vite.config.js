@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/MOBPROG-PERSONAL-PROFILE/',
+  base: process.env.VERCEL ? '/' : '/MOBPROG-PERSONAL-PROFILE/',
   plugins: [react(), tailwindcss()],
 });
