@@ -15,7 +15,7 @@ export const PORTFOLIO_FAQS = [
     id: 'faq-projects',
     question: 'How does the Projects page pull data from GitHub?',
     answer:
-      'It queries the public GitHub REST API (api.github.com/users/BluPizarra/repos) using useEffect and async/await, handles loading, error, and empty states, and pairs each build with application preview images.',
+      'It queries the public GitHub REST API (api.github.com/users/BluPizarra/repos) using useEffect and async/await, handles loading, error, and empty states, and presents clean technical summaries for each build.',
   },
   {
     id: 'faq-research',
@@ -27,12 +27,12 @@ export const PORTFOLIO_FAQS = [
     id: 'faq-certs',
     question: 'Where are your technical certifications listed?',
     answer:
-      'Open the Experience page to view my education timeline, engineering skills, and verified credentials from LinkedIn Learning, The Linux Foundation (LFS101), and DataCamp.',
+      'Open the Certifications page from the sidebar to browse all 18 certificates from Microsoft Learn, LinkedIn Learning, The Linux Foundation (LFS101), and DataCamp with full previews and LinkedIn Visit links.',
   },
   {
     id: 'faq-contact',
     question: 'How can recruiters or collaborators email you?',
     answer:
-      'Click Email Me on the Overview page (or Contact in the sidebar) to send an email directly to bludylanp@gmail.com, download my PDF resume, or open your default mail client.',
+      'Click bludylanp@gmail.com in the sidebar, Email Me on the Overview page, or open Contact to draft a validated message that launches your email client or copies the address directly.',
   },
 ];

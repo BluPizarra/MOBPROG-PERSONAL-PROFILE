@@ -6,6 +6,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import CertificationsPage from './components/CertificationsPage';
 import CreditsPage from './components/CreditsPage';
 import ExperiencePage from './components/ExperiencePage';
 import FaqAskBot from './components/FaqAskBot';
@@ -86,6 +87,7 @@ const PortfolioShell = () => {
             <Route path="/research" element={<LoggedResearch />} />
             <Route path="/projects" element={<LoggedProjects />} />
             <Route path="/stack" element={<StackPage />} />
+            <Route path="/certifications" element={<CertificationsPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/guestbook" element={<GuestbookSurvey />} />
             <Route

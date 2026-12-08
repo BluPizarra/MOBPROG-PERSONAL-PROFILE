@@ -18,7 +18,6 @@ const INITIAL_FORM_DATA = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
 const validateFields = (data) => {
   const errors = {};
@@ -36,13 +35,26 @@ const validateFields = (data) => {
   return errors;
 };
 
+const buildMailtoHref = (data) => {
+  const subject = `[Portfolio] ${data.inquiryType} from ${data.name.trim() || 'Visitor'}`;
+  const resumeLine = data.requestResume ? 'Yes, please share your Resume (PDF).' : 'No';
+  const body = [
+    `Name: ${data.name.trim()}`,
+    `Reply Email: ${data.email.trim()}`,
+    `Preferred Channel: ${data.contactMethod}`,
+    `Resume Requested: ${resumeLine}`,
+    '',
+    data.message.trim(),
+  ].join('\n');
+  return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 const ContactForm = () => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [fieldErrors, setFieldErrors] = useState({});
   const [hasSubmittedError, setHasSubmittedError] = useState(false);
-  const [sendState, setSendState] = useState('idle');
-  const [sendFeedback, setSendFeedback] = useState('');
-  const [lastPayload, setLastPayload] = useState(null);
+  const [dispatchedMailto, setDispatchedMailto] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
@@ -74,21 +86,28 @@ const ContactForm = () => {
     setFormData(INITIAL_FORM_DATA);
     setFieldErrors({});
     setHasSubmittedError(false);
-    setSendState('idle');
-    setSendFeedback('');
-    setLastPayload(null);
+    setDispatchedMailto('');
+    setCopiedEmail(false);
     nameInputRef.current?.focus();
   };
 
-  const handleSubmit = async (event) => {
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
+  const handleSubmit = (event) => {
     event.preventDefault();
     const errors = validateFields(formData);
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setHasSubmittedError(true);
-      setSendState('idle');
-      setSendFeedback('');
+      setDispatchedMailto('');
       window.requestAnimationFrame(() => {
         errorSummaryRef.current?.focus();
       });
@@ -97,47 +116,13 @@ const ContactForm = () => {
 
     setFieldErrors({});
     setHasSubmittedError(false);
-    setSendState('sending');
-    setSendFeedback('');
-    setLastPayload({ ...formData });
+    const mailtoUrl = buildMailtoHref(formData);
+    setDispatchedMailto(mailtoUrl);
 
-    try {
-      const response = await fetch(EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          _replyto: formData.email.trim(),
-          _subject: `[Portfolio] ${formData.inquiryType} from ${formData.name.trim()}`,
-          inquiryType: formData.inquiryType,
-          preferredChannel: formData.contactMethod,
-          resumeRequested: formData.requestResume ? 'Yes' : 'No',
-          message: formData.message.trim(),
-        }),
-      });
-
-      const result = await response.json();
-      if (!response.ok || result.success === 'false' || result.success === false) {
-        throw new Error(result.message || `Email relay returned status ${response.status}`);
-      }
-
-      setSendState('sent');
-      setSendFeedback(
-        `Email dispatched to ${PROFILE.email} (${new Date().toLocaleTimeString()}).`
-      );
-      setFormData(INITIAL_FORM_DATA);
-    } catch (err) {
-      setSendState('error');
-      setSendFeedback(
-        err instanceof Error
-          ? err.message
-          : 'Unable to dispatch via email relay right now.'
-      );
-    }
+    // Launch the user's configured email client with subject and body pre-filled
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.click();
   };
 
   const focusFieldById = (id) => {
@@ -152,14 +137,6 @@ const ContactForm = () => {
     fieldErrors.message && { id: 'contact-message', label: fieldErrors.message },
   ].filter(Boolean);
 
-  const fallbackMailto = lastPayload
-    ? `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-        `[Portfolio] ${lastPayload.inquiryType} from ${lastPayload.name}`
-      )}&body=${encodeURIComponent(
-        `From: ${lastPayload.name} (${lastPayload.email})\nPreferred Channel: ${lastPayload.contactMethod}\n\n${lastPayload.message}`
-      )}`
-    : `mailto:${PROFILE.email}`;
-
   return (
     <section aria-labelledby="contact-heading" className="space-y-6">
       <div className="border-b border-[var(--border)] pb-4">
@@ -167,7 +144,7 @@ const ContactForm = () => {
           Email Me &amp; Inquiries
         </h1>
         <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)] sm:text-base">
-          Send an email directly to {PROFILE.email} for internships, software projects, or academic collaborations.
+          Compose a pre-filled email to {PROFILE.email} using your default email application, or copy the address directly.
         </p>
       </div>
 
@@ -177,7 +154,7 @@ const ContactForm = () => {
             <CardTitle>Direct Channels</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 pt-3 text-sm">
-            <div>
+            <div className="space-y-2">
               <p className="font-mono text-xs text-[var(--text-muted)]">Email</p>
               <a
                 href={`mailto:${PROFILE.email}`}
@@ -185,6 +162,11 @@ const ContactForm = () => {
               >
                 {PROFILE.email}
               </a>
+              <div>
+                <Button variant="outline" size="sm" onClick={handleCopyEmail}>
+                  {copiedEmail ? 'Copied Email Address' : 'Copy Email Address'}
+                </Button>
+              </div>
             </div>
 
             <div>
@@ -221,9 +203,9 @@ const ContactForm = () => {
         <Card className="lg:col-span-8">
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
             <div>
-              <CardTitle>Send Direct Email</CardTitle>
+              <CardTitle>Compose Email</CardTitle>
               <p className="mt-1 text-sm text-[var(--text-muted)]">
-                Dispatches via FormSubmit AJAX directly to {PROFILE.email}.
+                Validates your message and opens your mail client addressed to {PROFILE.email}.
               </p>
             </div>
 
@@ -352,7 +334,7 @@ const ContactForm = () => {
                           value={channel}
                           checked={formData.contactMethod === channel}
                           onChange={handleChange}
-                          className="h-4 w-4 accent-[#2c3e50] dark:accent-[#ecf0f1]"
+                          className="h-4 w-4 accent-[#111111] dark:accent-[#fafafa]"
                         />
                         {channel}
                       </label>
@@ -395,52 +377,39 @@ const ContactForm = () => {
                     name="requestResume"
                     checked={formData.requestResume}
                     onChange={handleChange}
-                    className="h-4 w-4 accent-[#2c3e50] dark:accent-[#ecf0f1]"
+                    className="h-4 w-4 accent-[#111111] dark:accent-[#fafafa]"
                   />
                   Include link to Resume (PDF) in follow-up
                 </label>
               </div>
 
               <div className="flex flex-wrap gap-3 pt-1">
-                <Button
-                  type="submit"
-                  variant="primary"
-                  disabled={sendState === 'sending'}
-                >
-                  {sendState === 'sending' ? 'Sending Email...' : 'Send Email'}
+                <Button type="submit" variant="primary">
+                  Send Email
                 </Button>
                 <a
-                  href={fallbackMailto}
+                  href={`mailto:${PROFILE.email}`}
                   className={buttonVariants({ variant: 'outline' })}
                 >
-                  Open Mail Client
+                  Open Empty Email
                 </a>
                 <Button type="button" variant="ghost" onClick={handleReset}>
                   Clear Form
                 </Button>
               </div>
 
-              {sendState === 'sent' && (
+              {dispatchedMailto && (
                 <div
                   role="status"
                   aria-live="polite"
                   className="rounded-md border border-[var(--success-border)] bg-[var(--success-bg)] p-4 text-sm text-[var(--success-text)]"
                 >
-                  <p className="font-bold">Email Sent</p>
-                  <p className="mt-1">{sendFeedback}</p>
-                </div>
-              )}
-
-              {sendState === 'error' && (
-                <div
-                  role="alert"
-                  className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
-                >
-                  <p className="font-bold">Email Relay Issue</p>
+                  <p className="font-bold">Email Draft Ready in Mail App</p>
                   <p className="mt-1">
-                    {sendFeedback}. You can send the pre-filled message immediately via{' '}
-                    <a href={fallbackMailto} className="font-bold underline">
-                      your default email app
+                    Your default email client was opened with your message addressed to{' '}
+                    <strong>{PROFILE.email}</strong>. If it did not launch automatically,{' '}
+                    <a href={dispatchedMailto} className="font-bold underline">
+                      click here to open the pre-filled email
                     </a>
                     .
                   </p>

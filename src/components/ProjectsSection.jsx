@@ -17,6 +17,23 @@ const CATEGORIES = [
 const GITHUB_API_URL =
   'https://api.github.com/users/BluPizarra/repos?sort=updated&per_page=30';
 
+const CloseXIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 6 6 18" />
+    <path d="M6 6l12 12" />
+  </svg>
+);
+
 const mergeGithubWithCurated = (apiRepos) => {
   const apiByName = new Map(
     apiRepos.map((repo) => [repo.name.toLowerCase(), repo])
@@ -64,7 +81,6 @@ const mergeGithubWithCurated = (apiRepos) => {
           : repo.language === 'HTML' || repo.language === 'JavaScript'
             ? 'Web & UI'
             : 'Algorithms & Software',
-      image: 'projects/mobprog-personal-profile.jpg',
       summary: repo.description || 'Public repository from @BluPizarra on GitHub.',
       techStack: [repo.language || 'Source Code', ...(repo.topics || []).slice(0, 3)],
       isCompleted: true,
@@ -167,7 +183,7 @@ const ProjectsSection = () => {
             GitHub Projects
           </h1>
           <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)] sm:text-base">
-            Live public repositories from @BluPizarra paired with application previews and course tags.
+            Live public repositories from @BluPizarra synced via the GitHub API alongside coursework builds.
           </p>
         </div>
 
@@ -248,83 +264,68 @@ const ProjectsSection = () => {
           {visibleProjects.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-150 hover:border-[var(--control-border)]"
+              className="flex flex-col justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--control-border)]"
             >
-              {project.image && (
-                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[#ffffff]">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${project.image}`}
-                    alt={`${project.title} preview screenshot`}
-                    width="1200"
-                    height="750"
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              )}
-
-              <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="slate">{project.course}</Badge>
-                      <Badge
-                        variant={project.isCompleted ? 'statusDone' : 'statusActive'}
-                      >
-                        {project.isCompleted ? 'Completed' : 'Active Lab'}
-                      </Badge>
-                    </div>
-                    <span className="font-mono text-xs text-[var(--text-muted)]">
-                      {project.updatedAt}
-                    </span>
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="slate">{project.course}</Badge>
+                    <Badge
+                      variant={project.isCompleted ? 'statusDone' : 'statusActive'}
+                    >
+                      {project.isCompleted ? 'Completed' : 'Active Lab'}
+                    </Badge>
                   </div>
-
-                  <h2 className="text-lg font-bold leading-snug text-[var(--heading)]">
-                    {project.title}
-                  </h2>
-
-                  <p className="text-sm leading-relaxed text-[var(--text)]">
-                    {project.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <Badge key={tech} variant="default">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
+                  <span className="font-mono text-xs text-[var(--text-muted)]">
+                    {project.updatedAt}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5">
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => handleSelectProject(project)}
-                  >
-                    Inspect Details
-                  </Button>
+                <h2 className="text-lg font-bold leading-snug text-[var(--heading)]">
+                  {project.title}
+                </h2>
 
+                <p className="text-sm leading-relaxed text-[var(--text)]">
+                  {project.summary}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {project.techStack.map((tech) => (
+                    <Badge key={tech} variant="default">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => handleSelectProject(project)}
+                >
+                  Inspect Details
+                </Button>
+
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                >
+                  GitHub Repo
+                </a>
+
+                {project.liveUrl && (
                   <a
-                    href={project.repoUrl}
+                    href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                    className={buttonVariants({ variant: 'ghost', size: 'sm' })}
                   >
-                    GitHub Repo
+                    Live Demo
                   </a>
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={buttonVariants({ variant: 'ghost', size: 'sm' })}
-                    >
-                      Live Demo
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
             </article>
           ))}
@@ -352,7 +353,6 @@ const ProjectsSection = () => {
         isOpen={Boolean(selectedProject)}
         onClose={() => setSelectedProject(null)}
         labelledBy="project-detail-title"
-        maxWidth="max-w-2xl"
       >
         {selectedProject && (
           <>
@@ -365,28 +365,17 @@ const ProjectsSection = () => {
                   {selectedProject.title}
                 </h3>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
+              <button
+                type="button"
+                aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-alt)]"
               >
-                Close
-              </Button>
+                <CloseXIcon />
+              </button>
             </div>
 
             <div className="space-y-4 p-5 text-sm leading-relaxed">
-              {selectedProject.image && (
-                <div className="overflow-hidden rounded-md border border-[var(--border)] bg-[#ffffff]">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${selectedProject.image}`}
-                    alt={`${selectedProject.title} preview`}
-                    width="1200"
-                    height="750"
-                    className="aspect-[16/10] w-full object-cover object-top"
-                  />
-                </div>
-              )}
-
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant={

@@ -27,12 +27,30 @@ const ArrowUpIcon = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.2"
+    strokeWidth="2.3"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path d="m18 15-6-6-6 6" />
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+);
+
+const CloseXIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 6 6 18" />
+    <path d="M6 6l12 12" />
   </svg>
 );
 
@@ -94,9 +112,9 @@ const FaqAskBot = () => {
 
   // CSS-in-JS accent styling synced with active light/dark theme
   const primaryDockStyle = {
-    backgroundColor: state.darkMode ? '#ecf0f1' : '#2c3e50',
-    color: state.darkMode ? '#2c3e50' : '#ecf0f1',
-    borderColor: state.darkMode ? '#bdc3c7' : '#34495e',
+    backgroundColor: state.darkMode ? '#fafafa' : '#111111',
+    color: state.darkMode ? '#0a0a0a' : '#ffffff',
+    borderColor: state.darkMode ? '#fafafa' : '#111111',
     boxShadow: 'var(--shadow-elevated)',
   };
 
@@ -109,27 +127,28 @@ const FaqAskBot = () => {
         <section
           id="ask-faq-drawer"
           aria-labelledby="ask-faq-title"
-          className="flex max-h-[70dvh] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-modal)]"
+          className="flex max-h-[68dvh] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-modal)]"
         >
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--rail-bg)] px-4 py-3 text-[var(--rail-text)]">
             <div>
-              <h2 id="ask-faq-title" className="text-sm font-bold text-[#ecf0f1]">
+              <h2 id="ask-faq-title" className="text-sm font-bold text-[var(--rail-text)]">
                 Ask FAQ
               </h2>
-              <p className="font-mono text-[11px] text-[#bdc3c7]">
+              <p className="font-mono text-[11px] text-[var(--rail-muted)]">
                 Select a question to reveal its answer
               </p>
             </div>
             <button
               ref={closeRef}
               type="button"
+              aria-label="Close FAQ drawer"
               onClick={() => {
                 setIsOpen(false);
                 triggerRef.current?.focus();
               }}
-              className="min-h-11 rounded-md border border-[var(--rail-border)] bg-[var(--rail-surface)] px-3 text-xs font-semibold text-[#ecf0f1] hover:border-[var(--rail-muted)]"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-alt)]"
             >
-              Close
+              <CloseXIcon />
             </button>
           </div>
 
@@ -164,15 +183,16 @@ const FaqAskBot = () => {
         </section>
       )}
 
-      <div className="flex items-center gap-2">
+      {/* Vertical utility stack: icon-only Back to Top above Ask FAQ */}
+      <div className="flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--control-border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-semibold text-[var(--text)] shadow-[var(--shadow-elevated)] transition-colors duration-150 hover:bg-[var(--surface-alt)]"
+          title="Back to top"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-elevated)] transition-colors duration-150 hover:bg-[var(--surface-alt)]"
         >
           <ArrowUpIcon />
-          <span>Top</span>
         </button>
 
         <button

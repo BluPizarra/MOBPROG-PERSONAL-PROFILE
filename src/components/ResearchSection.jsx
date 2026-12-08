@@ -13,6 +13,23 @@ const RESEARCH_CATEGORIES = [
   'Social Science',
 ];
 
+const CloseXIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 6 6 18" />
+    <path d="M6 6l12 12" />
+  </svg>
+);
+
 const ResearchSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePaper, setActivePaper] = useState(null);
@@ -136,9 +153,14 @@ const ResearchSection = () => {
                   {activePaper.title}
                 </h3>
               </div>
-              <Button variant="outline" size="sm" onClick={() => setActivePaper(null)}>
-                Close
-              </Button>
+              <button
+                type="button"
+                aria-label="Close research findings"
+                onClick={() => setActivePaper(null)}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-alt)]"
+              >
+                <CloseXIcon />
+              </button>
             </div>
 
             <div className="space-y-5 p-5 text-sm leading-relaxed">
@@ -239,13 +261,14 @@ const ResearchSection = () => {
                 >
                   Download
                 </a>
-                <Button
-                  variant="outline"
-                  size="sm"
+                <button
+                  type="button"
+                  aria-label="Close PDF viewer"
                   onClick={() => setActivePdfPaper(null)}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-alt)]"
                 >
-                  Close
-                </Button>
+                  <CloseXIcon />
+                </button>
               </div>
             </div>
 

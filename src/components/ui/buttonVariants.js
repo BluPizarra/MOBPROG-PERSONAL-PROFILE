@@ -2,9 +2,9 @@ import { cn } from '../../lib/utils';
 
 const VARIANT_CLASSES = {
   primary:
-    'border border-[#2c3e50] bg-[#2c3e50] text-[#ecf0f1] hover:bg-[#34495e] hover:border-[#34495e] active:bg-[#1d2935] dark:border-[#ecf0f1] dark:bg-[#ecf0f1] dark:text-[#2c3e50] dark:hover:bg-[#bdc3c7] dark:hover:border-[#bdc3c7]',
+    'border border-[#111111] bg-[#111111] text-[#ffffff] hover:bg-[#262626] hover:border-[#262626] active:bg-[#000000] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#0a0a0a] dark:hover:bg-[#e5e5e5] dark:hover:border-[#e5e5e5]',
   secondary:
-    'border border-[#34495e] bg-[#34495e] text-[#ecf0f1] hover:bg-[#2c3e50] active:bg-[#1d2935] dark:border-[#bdc3c7] dark:bg-[#34495e] dark:text-[#ecf0f1] dark:hover:bg-[#465c71]',
+    'border border-[#262626] bg-[#262626] text-[#ffffff] hover:bg-[#404040] dark:border-[#a3a3a3] dark:bg-[#262626] dark:text-[#fafafa] dark:hover:bg-[#333333]',
   outline:
     'border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--heading)] hover:bg-[var(--surface-alt)] active:bg-[var(--border)]',
   ghost:

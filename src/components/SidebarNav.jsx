@@ -13,6 +13,7 @@ const NAV_GROUPS = [
       { to: '/research', label: 'Research' },
       { to: '/projects', label: 'Projects' },
       { to: '/stack', label: 'Stack' },
+      { to: '/certifications', label: 'Certifications' },
       { to: '/experience', label: 'Experience' },
     ],
   },
@@ -56,6 +57,23 @@ const MoonIcon = () => (
     aria-hidden="true"
   >
     <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+  </svg>
+);
+
+const MailIcon = () => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect width="20" height="16" x="2" y="4" rx="2" />
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
   </svg>
 );
 
@@ -143,6 +161,40 @@ const SidebarNav = () => {
     </div>
   );
 
+  const renderLowerUtility = () => (
+    <div className="space-y-3 border-t border-[var(--rail-border)] p-3.5">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={state.darkMode}
+        aria-label={themeActionLabel}
+        onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
+        className={navStyles.themeSwitch}
+      >
+        <span className="inline-flex items-center gap-2">
+          {state.darkMode ? <MoonIcon /> : <SunIcon />}
+          <span>{themeText}</span>
+        </span>
+        <span className="font-mono text-xs text-[var(--rail-muted)]">
+          {state.darkMode ? 'ON' : 'OFF'}
+        </span>
+      </button>
+
+      <div className="space-y-1 px-1 pt-1">
+        <p className="text-xs leading-snug text-[var(--rail-muted)]">
+          For work, collabs &amp; everything else, reach me at
+        </p>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-semibold text-[var(--rail-text)] underline decoration-[var(--border)] underline-offset-4 hover:decoration-[var(--rail-text)]"
+        >
+          <MailIcon />
+          <span>{PROFILE.email}</span>
+        </a>
+      </div>
+    </div>
+  );
+
   return (
     <>
       {/* Desktop Fixed Side Navigation */}
@@ -165,10 +217,10 @@ const SidebarNav = () => {
               className={navStyles.brandAvatar}
             />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-sm font-bold text-[#ecf0f1]">
+              <span className="block truncate text-sm font-bold text-[var(--rail-text)]">
                 {PROFILE.displayName}
               </span>
-              <span className="block font-mono text-[11px] font-medium text-[#bdc3c7]">
+              <span className="block font-mono text-[11px] font-medium text-[var(--rail-muted)]">
                 Overview · {PROFILE.handle}
               </span>
             </span>
@@ -177,25 +229,7 @@ const SidebarNav = () => {
 
         <nav className="flex min-h-0 flex-1 flex-col" aria-label="Primary pages">
           {renderGroups()}
-
-          <div className="border-t border-[var(--rail-border)] p-3.5">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={state.darkMode}
-              aria-label={themeActionLabel}
-              onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-              className={navStyles.themeSwitch}
-            >
-              <span className="inline-flex items-center gap-2">
-                {state.darkMode ? <MoonIcon /> : <SunIcon />}
-                <span>{themeText}</span>
-              </span>
-              <span className="font-mono text-xs text-[var(--rail-muted)]">
-                {state.darkMode ? 'ON' : 'OFF'}
-              </span>
-            </button>
-          </div>
+          {renderLowerUtility()}
         </nav>
       </aside>
 
@@ -209,7 +243,7 @@ const SidebarNav = () => {
             height="36"
             className={navStyles.brandAvatar}
           />
-          <span className="truncate text-sm font-bold text-[#ecf0f1]">
+          <span className="truncate text-sm font-bold text-[var(--rail-text)]">
             {PROFILE.displayName}
           </span>
         </NavLink>
@@ -243,7 +277,7 @@ const SidebarNav = () => {
       {/* Mobile Drawer Sheet */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-[90] flex bg-[#16202a]/70 lg:hidden"
+          className="fixed inset-0 z-[90] flex bg-black/60 lg:hidden"
           role="presentation"
           onClick={() => {
             setDrawerOpen(false);
@@ -263,10 +297,10 @@ const SidebarNav = () => {
                 onClick={() => setDrawerOpen(false)}
                 className="min-w-0 text-left no-underline"
               >
-                <p className="truncate text-sm font-bold text-[#ecf0f1]">
+                <p className="truncate text-sm font-bold text-[var(--rail-text)]">
                   {PROFILE.displayName}
                 </p>
-                <p className="font-mono text-xs text-[#bdc3c7]">Overview</p>
+                <p className="font-mono text-xs text-[var(--rail-muted)]">Overview</p>
               </NavLink>
               <button
                 ref={closeDrawerButtonRef}
@@ -283,25 +317,7 @@ const SidebarNav = () => {
             </div>
 
             {renderGroups()}
-
-            <div className="border-t border-[var(--rail-border)] p-3.5">
-              <button
-                type="button"
-                role="switch"
-                aria-checked={state.darkMode}
-                aria-label={themeActionLabel}
-                onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
-                className={navStyles.themeSwitch}
-              >
-                <span className="inline-flex items-center gap-2">
-                  {state.darkMode ? <MoonIcon /> : <SunIcon />}
-                  <span>{themeText}</span>
-                </span>
-                <span className="font-mono text-xs text-[var(--rail-muted)]">
-                  {state.darkMode ? 'ON' : 'OFF'}
-                </span>
-              </button>
-            </div>
+            {renderLowerUtility()}
           </nav>
         </div>
       )}

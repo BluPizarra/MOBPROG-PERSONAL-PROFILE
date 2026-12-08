@@ -4,13 +4,13 @@ const BADGE_VARIANTS = {
   default:
     'border border-[var(--border)] bg-[var(--surface-alt)] text-[var(--text)]',
   slate:
-    'border border-[#34495e] bg-[#2c3e50] text-[#ecf0f1] dark:border-[#bdc3c7] dark:bg-[#34495e] dark:text-[#ecf0f1]',
+    'border border-[#111111] bg-[#111111] text-[#ffffff] dark:border-[#fafafa] dark:bg-[#fafafa] dark:text-[#0a0a0a]',
   muted:
     'border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text-muted)]',
   statusDone:
-    'border border-[#047857] bg-[#ecfdf5] text-[#065f46] dark:border-[#34d399] dark:bg-[#062e24] dark:text-[#a7f3d0]',
+    'border border-[#15803d] bg-[#f0fdf4] text-[#166534] dark:border-[#22c55e] dark:bg-[#052e16] dark:text-[#bbf7d0]',
   statusActive:
-    'border border-[#34495e] bg-[#e1e7e9] text-[#2c3e50] dark:border-[#bdc3c7] dark:bg-[#34495e] dark:text-[#ecf0f1]',
+    'border border-[var(--control-border)] bg-[var(--surface-alt)] text-[var(--text)]',
 };
 
 export const Badge = ({ variant = 'default', className = '', children }) => (

@@ -45,16 +45,16 @@ export const RESOURCE_CREDITS = [
     category: 'Gear References',
     url: 'https://psref.lenovo.com/',
     notes:
-      'Clean product photos and technical specs referenced from Lenovo PSREF / GigaHertz, Apple Support & Store PH, KOORUI, AULA, and UGREEN.',
+      'Clean product photos and technical specs referenced from Lenovo PSREF, Apple Support & Store PH, KOORUI, AULA, Fantech PH, and UGREEN.',
   },
 ];
 
 export const AI_ATTRIBUTION = {
   tool: 'Google Antigravity CLI (Gemini)',
   purpose:
-    'Assisted with React component scaffolding, Tailwind/Sass design token setup, accessibility contrast checks, and GitHub Pages deployment.',
+    'Assisted with React component scaffolding, monochrome light/dark theme tokens, accessibility contrast verification, and GitHub Pages deployment.',
   repositoryUrl:
     'https://github.com/BluPizarra/MOBPROG-PERSONAL-PROFILE/tree/customize_my_website',
   promptSummary:
-    'Build a responsive React + Vite + Tailwind CSS developer portfolio SPA on branch customize_my_website of MOBPROG-PERSONAL-PROFILE using the #2C3E50 / #34495E / #7F8C8D / #BDC3C7 / #ECF0F1 slate palette, side navigation, right-side FAQ Ask Bot, clean gear imagery, 6 PDF research papers, picture gallery, and survey guestbook.',
+    'Build a multi-page React + Vite + Tailwind CSS developer portfolio SPA on branch customize_my_website of MOBPROG-PERSONAL-PROFILE using a monochrome black-and-white color scheme, side navigation with direct email link, lower-right utility dock (Back to Top above FAQ Ask Bot), clean gear imagery, 6 PDF research papers, 18 certificate previews with LinkedIn Visit links, picture gallery, and survey guestbook.',
 };

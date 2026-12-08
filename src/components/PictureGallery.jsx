@@ -139,14 +139,14 @@ const PictureGallery = () => {
                   {activePhoto.title}
                 </h3>
               </div>
-              <button
-                type="button"
-                aria-label="Close picture preview"
-                onClick={() => setSelectedIndex(null)}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--rail-muted)] bg-[var(--rail-surface)] text-[#ecf0f1] transition-colors hover:bg-[#ecf0f1] hover:text-[#2c3e50]"
-              >
-                <CloseXIcon />
-              </button>
+                <button
+                  type="button"
+                  aria-label="Close picture preview"
+                  onClick={() => setSelectedIndex(null)}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-alt)]"
+                >
+                  <CloseXIcon />
+                </button>
             </div>
 
             <div className="space-y-4 p-5">

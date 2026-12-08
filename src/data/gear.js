@@ -57,6 +57,25 @@ export const GEAR_ITEMS = [
       'https://www.aulaph.com/products/aula-f75-compact-rgb-mechanical-keyboard?variant=47141177262180',
   },
   {
+    id: 'fantech-aria-xd7e',
+    name: 'Fantech Aria XD7E Gaming Mouse',
+    modelCode: 'Black · XD7E',
+    category: 'Input Peripheral',
+    image: 'gear/aria-xd7e.jpg',
+    width: 800,
+    height: 800,
+    summary:
+      'Lightweight dual-mode wireless egg-shaped mouse used for desk coding, UI design precision, and fast navigation.',
+    specs: [
+      'PixArt PAW 3311 Sensor (12,000 DPI, 300 IPS)',
+      'Dual-Mode (Wired USB-C & 2.4GHz StrikeSpeed)',
+      '59 +/- 2g Lightweight Shell',
+      'Huano 80M Click Switches & 70-Hour Battery',
+    ],
+    referenceUrl:
+      'https://fantech.ph/product/aria-xd7e-gaming-mouse-black/',
+  },
+  {
     id: 'iphone-18-pro',
     name: 'Apple iPhone 18 Pro',
     modelCode: 'Burgundy Finish',

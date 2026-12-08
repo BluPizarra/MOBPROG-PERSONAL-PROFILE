@@ -4,9 +4,8 @@ export const CURATED_PROJECTS = [
     title: 'Personal Developer Portfolio (SPA)',
     course: 'MOBPROG',
     category: 'Web & UI',
-    image: 'projects/mobprog-personal-profile.jpg',
     summary:
-      'Single-page developer portfolio built with React 19, Vite, Tailwind CSS, Sass, CSS Modules, and live GitHub repository integration.',
+      'Multi-route developer portfolio built with React 19, Vite, Tailwind CSS, Sass, CSS Modules, and live GitHub API synchronization.',
     techStack: ['React 19', 'Vite', 'Tailwind CSS', 'Sass', 'React Router'],
     isCompleted: true,
     repoUrl: 'https://github.com/BluPizarra/MOBPROG-PERSONAL-PROFILE',
@@ -17,7 +16,6 @@ export const CURATED_PROJECTS = [
     title: 'APC Academic Portfolio (v1)',
     course: 'MOBPROG',
     category: 'Web & UI',
-    image: 'projects/personal-profile-v1.jpg',
     summary:
       'Multi-route React portfolio with ThemeContext, React Portals, HOC telemetry, and accessible form error summaries.',
     techStack: ['React 19', 'Vite', 'Tailwind CSS', 'Sass'],
@@ -30,7 +28,6 @@ export const CURATED_PROJECTS = [
     title: 'Shadecoded',
     course: 'USERDES',
     category: 'Web & UI',
-    image: 'projects/shadecoded.jpg',
     summary:
       'Cross-brand foundation shade matching prototype mapping 15 skin-tone rows across 5 brands with a 2400K to 5500K lighting simulator and local photo scanner.',
     techStack: ['HTML5', 'CSS3', 'JavaScript ES6+', 'UI/UX'],
@@ -43,7 +40,6 @@ export const CURATED_PROJECTS = [
     title: 'Shadecoded (Bootstrap Edition)',
     course: 'WEBPROG',
     category: 'Web & UI',
-    image: 'projects/shadecoded-bootstrap.jpg',
     summary:
       'Responsive rebuild of the Shadecoded shade intelligence system using Bootstrap 5.3 grid layouts and interactive components.',
     techStack: ['HTML5', 'Bootstrap 5.3', 'JavaScript'],
@@ -56,7 +52,6 @@ export const CURATED_PROJECTS = [
     title: 'Blu Travel & Nightlife Journal',
     course: 'WEBPROG',
     category: 'Web & UI',
-    image: 'projects/blu-travel.jpg',
     summary:
       'Responsive multi-section Philippine travel escapes and Manila nightlife journal built for IT252 Web Programming.',
     techStack: ['HTML5', 'CSS3', 'Responsive Design'],
@@ -69,7 +64,6 @@ export const CURATED_PROJECTS = [
     title: 'MOBPROG React W3Schools Lab',
     course: 'MOBPROG',
     category: 'Web & UI',
-    image: 'projects/mobprog-w3schools.jpg',
     summary:
       'Interactive React.js laboratory and curriculum hub covering Hooks, Portals, HOCs, Suspense, and React Router.',
     techStack: ['React 19', 'Vite', 'React Router', 'Sass'],
@@ -81,7 +75,6 @@ export const CURATED_PROJECTS = [
     title: 'Mini Expense Tracker',
     course: 'WEBPROG',
     category: 'Web & UI',
-    image: 'projects/mini-expense-tracker.jpg',
     summary:
       'Vanilla JavaScript app applying ES6 arrow functions, destructuring, spread syntax, and array methods (.filter, .map, .reduce).',
     techStack: ['HTML5', 'CSS3', 'JavaScript ES6+'],
@@ -93,7 +86,6 @@ export const CURATED_PROJECTS = [
     title: 'Profile Card Portfolio (Act 2)',
     course: 'WEBPROG',
     category: 'Web & UI',
-    image: 'projects/profile-card-act2.jpg',
     summary:
       'Three-page personal portfolio built with semantic HTML5, CSS Box Model, Flexbox, and a custom slate-blue palette.',
     techStack: ['HTML5', 'CSS3', 'Flexbox'],
@@ -106,7 +98,6 @@ export const CURATED_PROJECTS = [
     title: 'Travel Route Planner',
     course: 'DASTRUC',
     category: 'Algorithms & Software',
-    image: 'projects/dastruc-route-planner.jpg',
     summary:
       "Interactive Python CLI transit planner modeling roads as an adjacency-list graph with Dijkstra's shortest-path algorithm (heapq) and JSON persistence.",
     techStack: ['Python', 'Graph Data Structure', "Dijkstra's Algorithm"],
@@ -118,7 +109,6 @@ export const CURATED_PROJECTS = [
     title: 'WasteNotApp',
     course: 'INPROLA',
     category: 'Algorithms & Software',
-    image: 'projects/wastenotapp.jpg',
     summary:
       'Console-based Java OOP food inventory tracker with automated [EXPIRING SOON] and [EXPIRED] alerts, location filters, and expiry sorting.',
     techStack: ['Java', 'OOP', 'Collections'],
@@ -130,7 +120,6 @@ export const CURATED_PROJECTS = [
     title: '5x5 Electronic Parol LED Sequencer',
     course: 'COMPORG',
     category: 'Embedded & Hardware',
-    image: 'projects/finals-comporg.jpg',
     summary:
       '16-state digital logic sequencer using an Arduino Uno 4-bit counter driving 74xx TTL logic gates (7404, 7408, 7411, 7421, 7432) and a 25-LED matrix.',
     techStack: ['Arduino Uno', 'C++', '74xx TTL Logic', 'Karnaugh Maps'],
@@ -142,7 +131,6 @@ export const CURATED_PROJECTS = [
     title: 'DHT11 I2C LCD Monitor',
     course: 'PEMBEDS',
     category: 'Embedded & Hardware',
-    image: 'projects/dht11-lcd.jpg',
     summary:
       'Arduino DHT11 temperature and humidity monitor displaying live readings and min/max Celsius tracking on a 16x2 I2C LCD.',
     techStack: ['Arduino', 'C++', 'DHT11', 'I2C LCD'],
@@ -154,7 +142,6 @@ export const CURATED_PROJECTS = [
     title: 'DC Motor PWM Speed Controller',
     course: 'PEMBEDS',
     category: 'Embedded & Hardware',
-    image: 'projects/dc-motor-pwm.jpg',
     summary:
       'Potentiometer-controlled DC motor speed system using Arduino PWM signals and an L293D H-bridge driver.',
     techStack: ['Arduino', 'C++', 'PWM', 'L293D'],
@@ -166,7 +153,6 @@ export const CURATED_PROJECTS = [
     title: 'Analog PWM LED Dimmer',
     course: 'PEMBEDS',
     category: 'Embedded & Hardware',
-    image: 'projects/led-dimmer.jpg',
     summary:
       'Arduino LED brightness controller reading analog potentiometer input on A0 and driving PWM output on pin 6.',
     techStack: ['Arduino', 'C++', 'PWM', 'Analog I/O'],
@@ -178,7 +164,6 @@ export const CURATED_PROJECTS = [
     title: 'LDR Ambient Light Monitor',
     course: 'PEMBEDS',
     category: 'Embedded & Hardware',
-    image: 'projects/photoresistor.jpg',
     summary:
       'Arduino photoresistor ambient light threshold monitor driving dual indicator LEDs on pins 12 and 8 from analog input A5.',
     techStack: ['Arduino', 'C++', 'LDR Sensor', 'Digital I/O'],
@@ -190,7 +175,6 @@ export const CURATED_PROJECTS = [
     title: 'Antigravity CLI Statusline',
     course: 'CLI Tooling',
     category: 'Algorithms & Software',
-    image: 'projects/antigravity-statusline.jpg',
     summary:
       'Cross-platform real-time status line renderer for Google Antigravity CLI (agy) across Windows, macOS, and Linux.',
     techStack: ['Shell', 'PowerShell', 'Bash'],

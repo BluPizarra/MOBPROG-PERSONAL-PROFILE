@@ -6,19 +6,19 @@
 [![Sass](https://img.shields.io/badge/Sass-1.89-6B728E?style=for-the-badge&logo=sass&logoColor=white)](https://sass-lang.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-404258?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> **Single-page personal developer portfolio for Bludylan Cyrus Pizarra (`@BluPizarra`), built with React 19, Vite, Tailwind CSS, and Sass.**
+> **Multi-page personal developer portfolio for Bludylan Cyrus Pizarra (`@BluPizarra`), built with React 19, Vite, Tailwind CSS, Sass, and React Router.**
 
 ## Overview
 
-A responsive developer portfolio SPA featuring a fixed desktop side navigation bar and mobile drawer menu, persistent Light/Dark mode switching, live GitHub repository synchronization, six academic research paper abstracts, verified technical certifications, clean hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated contact form, and a right-side FAQ Ask Bot.
+A responsive multi-page developer portfolio SPA featuring a desktop side navigation rail with direct `mailto:` contact, a compact icon-only mobile menu trigger, persistent monochrome Light/Dark mode switching, dynamic GitHub contribution and repository sync, six downloadable academic research papers, eighteen verified certifications with preview cards and LinkedIn verification links, a clean seven-item hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated email composer, and a lower-right Back to Top + FAQ Ask Bot dock.
 
 ## Features
 
-- **Responsive Side Navigation**: Fixed left rail on desktop and compact top bar with accessible slide-out drawer on mobile and tablet breakpoints.
-- **Persistent Theme State**: Light and Dark mode backed by `ThemeContext` (`useReducer`), `useEffect`, and `localStorage`, built around the Cool Slate palette (`#2C3E50`, `#34495E`, `#7F8C8D`, `#BDC3C7`, `#ECF0F1`).
-- **Live GitHub Integration**: Fetches public repository data from `api.github.com/users/BluPizarra/repos` with loading, error, fallback, search (`useMemo`), and transition filtering (`useTransition`).
-- **Research & Credentials**: Six academic research papers with full abstract modals and verified certifications from LinkedIn Learning, DataCamp, and The Linux Foundation.
-- **Interactive Modules**: Portal-based lightbox `PictureGallery`, session-only `GuestbookSurvey`, lazy-loaded `ContactForm` (`React.lazy` + `Suspense`), and right-side `FaqAskBot` accordion drawer.
+- **Multi-Page Side Navigation**: Dedicated routes for Overview, Gear, Gallery, Research, Projects, Stack, Certifications, Experience, Guestbook, Contact, and Credits, paired with an icon-only mobile drawer toggle and direct email link in the lower rail.
+- **Monochrome Light & Dark Mode**: High-contrast black-and-white theme backed by `ThemeContext` (`useReducer`), `useEffect`, and `localStorage`.
+- **Live GitHub Integration**: Fetches public repository metadata and live contribution history for `@BluPizarra` with loading, error, fallback, search (`useMemo`), and transition filtering (`useTransition`).
+- **Research & Certifications**: Six academic research papers with full PDF viewers and findings modals, plus eighteen verified credentials from Microsoft Learn, LinkedIn Learning, DataCamp, and The Linux Foundation with preview certificates and direct Visit links.
+- **Interactive Modules**: Portal-based lightbox `PictureGallery`, session-only `GuestbookSurvey`, lazy-loaded `ContactForm` (`React.lazy` + `Suspense`), and lower-right `FaqAskBot` drawer.
 
 ## Local Development
 
