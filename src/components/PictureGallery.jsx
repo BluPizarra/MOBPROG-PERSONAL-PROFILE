@@ -54,7 +54,7 @@ const PictureGallery = () => {
             Visual Gallery
           </h1>
           <p className="mt-1 max-w-[64ch] text-sm text-[var(--text-muted)] sm:text-base">
-            All 10 destination photographs and stories from the Blu Travel &amp; Nightlife Journal (WEBPROG Activity 3).
+            All 10 destination photographs and stories from the Blu Travel &amp; Nightlife Journal.
           </p>
         </div>
 
@@ -211,7 +211,7 @@ const PictureGallery = () => {
             <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--rail-bg)] px-5 py-4 text-[var(--rail-text)]">
               <div className="min-w-0">
                 <p className="font-mono text-xs text-[var(--rail-muted)]">
-                  {blogItem.course} · {blogItem.location} · {blogItem.readTime}
+                  {blogItem.category} · {blogItem.location} · {blogItem.readTime}
                 </p>
                 <h3 id="gallery-blog-modal-title" className="text-lg font-bold">
                   {blogItem.title}
