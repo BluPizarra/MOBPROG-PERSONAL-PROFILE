@@ -17,6 +17,19 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
     />
     <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('mobprog_portfolio_theme');
+          var dark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+    <script>
       // Restore clean path when redirected from GitHub Pages 404.html
       (function (loc) {
         if (loc.search[1] === '/') {

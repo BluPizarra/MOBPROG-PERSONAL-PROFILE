@@ -23,7 +23,7 @@ export const buttonVariants = ({
   className = '',
 } = {}) =>
   cn(
-    'inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-50',
+    'inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:pointer-events-none disabled:opacity-50',
     VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
     SIZE_CLASSES[size] || SIZE_CLASSES.md,
     className

@@ -201,21 +201,11 @@ const ContactForm = () => {
         </Card>
 
         <Card className="lg:col-span-8">
-          <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
-            <div>
-              <CardTitle>Compose Email</CardTitle>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
-                Validates your message and opens your mail client addressed to {PROFILE.email}.
-              </p>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => nameInputRef.current?.focus()}
-            >
-              Focus Name
-            </Button>
+          <CardHeader className="border-b border-[var(--border)] pb-4">
+            <CardTitle>Compose Email</CardTitle>
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
+              Validates your message and opens your mail client addressed to {PROFILE.email}.
+            </p>
           </CardHeader>
 
           <CardContent className="pt-5">

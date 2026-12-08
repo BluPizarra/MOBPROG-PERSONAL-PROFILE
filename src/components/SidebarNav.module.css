@@ -49,7 +49,6 @@
   font-weight: 600;
   color: var(--rail-text);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navLink:hover {
@@ -81,7 +80,6 @@
   color: var(--rail-text);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .themeSwitch:hover {

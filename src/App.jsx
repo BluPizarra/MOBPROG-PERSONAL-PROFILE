@@ -65,7 +65,7 @@ const PortfolioShell = () => {
   }, [state.darkMode]);
 
   return (
-    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)] transition-colors duration-150">
+    <div className="min-h-dvh bg-[var(--bg)] text-[var(--text)]">
       <ScrollToTopOnRoute />
 
       <a href="#main-content" className="skip-link">
