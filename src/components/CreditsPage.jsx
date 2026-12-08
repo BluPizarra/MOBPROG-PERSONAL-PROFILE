@@ -46,19 +46,7 @@ const CreditsPage = () => (
         </h2>
         <Badge variant="slate">{AI_ATTRIBUTION.tool}</Badge>
       </div>
-      <p className="mt-3 text-[var(--text)]">{AI_ATTRIBUTION.purpose}</p>
-      <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
-        Prompt Scope: {AI_ATTRIBUTION.promptSummary}
-      </p>
       <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-        <a
-          href={AI_ATTRIBUTION.repositoryUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center font-mono text-xs font-semibold text-[var(--heading)] underline underline-offset-4"
-        >
-          Inspect Source &amp; Commit History on GitHub (customize_my_website)
-        </a>
         {AI_ATTRIBUTION.chatLinks.map((chat) => (
           <a
             key={chat.url}
