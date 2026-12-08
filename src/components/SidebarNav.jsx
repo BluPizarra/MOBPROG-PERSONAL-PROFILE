@@ -180,8 +180,8 @@ const SidebarNav = () => {
         </span>
       </button>
 
-      <div className="space-y-1 px-1 pt-1">
-        <p className="text-xs leading-snug text-[var(--rail-muted)]">
+      <div className="space-y-1 pt-1">
+        <p className="whitespace-nowrap text-[10px] leading-snug tracking-[-0.015em] text-[var(--rail-muted)]">
           For work, collabs &amp; everything else, reach me at
         </p>
         <a
