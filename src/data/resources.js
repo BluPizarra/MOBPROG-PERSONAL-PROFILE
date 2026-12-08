@@ -50,11 +50,21 @@ export const RESOURCE_CREDITS = [
 ];
 
 export const AI_ATTRIBUTION = {
-  tool: 'Google Antigravity CLI (Gemini)',
+  tool: 'Google Antigravity CLI (Gemini) & Gemini Web',
   purpose:
-    'Assisted with React component scaffolding, monochrome light/dark theme tokens, accessibility contrast verification, and GitHub Pages deployment.',
+    'Assisted with React component scaffolding, monochrome light/dark theme tokens, accessibility contrast verification, and GitHub Pages / Vercel deployment.',
   repositoryUrl:
     'https://github.com/BluPizarra/MOBPROG-PERSONAL-PROFILE/tree/customize_my_website',
+  chatLinks: [
+    {
+      label: 'AI Chat Link 1 (Architecture & React Hooks)',
+      url: 'https://share.gemini.google/92glLV9hf9p4',
+    },
+    {
+      label: 'AI Chat Link 2 (Debugging & Monochrome Styling)',
+      url: 'https://share.gemini.google/DFaa9bBcQNOL',
+    },
+  ],
   promptSummary:
     'Build a multi-page React + Vite + Tailwind CSS developer portfolio SPA on branch customize_my_website of MOBPROG-PERSONAL-PROFILE using a monochrome black-and-white color scheme, side navigation with direct email link, lower-right utility dock (Back to Top above FAQ Ask Bot), clean gear imagery, 6 PDF research papers, 18 certificate previews with LinkedIn Visit links, picture gallery, and survey guestbook.',
 };

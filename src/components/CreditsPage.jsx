@@ -50,7 +50,7 @@ const CreditsPage = () => (
       <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
         Prompt Scope: {AI_ATTRIBUTION.promptSummary}
       </p>
-      <div className="mt-3">
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
         <a
           href={AI_ATTRIBUTION.repositoryUrl}
           target="_blank"
@@ -59,6 +59,17 @@ const CreditsPage = () => (
         >
           Inspect Source &amp; Commit History on GitHub (customize_my_website)
         </a>
+        {AI_ATTRIBUTION.chatLinks.map((chat) => (
+          <a
+            key={chat.url}
+            href={chat.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center font-mono text-xs font-semibold text-[var(--heading)] underline underline-offset-4"
+          >
+            {chat.label}
+          </a>
+        ))}
       </div>
     </div>
   </section>
