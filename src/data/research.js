@@ -1,6 +1,7 @@
 export const RESEARCH_PAPERS = [
   {
     id: 'meta-trap-2026',
+    pdfFile: 'research/the-meta-trap.pdf',
     title:
       'The Meta Trap: Regression Modeling of Draft Priority Index Against Empirical Win Rates in Mobile Legends: Bang Bang',
     shortTitle: 'The Meta Trap: MLBB Draft Priority Regression',
@@ -26,6 +27,7 @@ export const RESEARCH_PAPERS = [
   },
   {
     id: 'volleyball-trajectory-2026',
+    pdfFile: 'research/volleyball-trajectory-safety.pdf',
     title:
       'Is Volleyball Safe on School Grounds? Analyzing Trajectory and Risk Through Mathematics',
     shortTitle: 'Volleyball Trajectory & Court Safety Modeling',
@@ -46,6 +48,7 @@ export const RESEARCH_PAPERS = [
   },
   {
     id: 'care-bot-2025',
+    pdfFile: 'research/care-bot-paper.pdf',
     title: 'CARE-Bot: Clinical Assistance and Reliance Escort Robot',
     shortTitle: 'CARE-Bot: Clinical Assistance Robot',
     category: 'STEM & Robotics',
@@ -74,6 +77,7 @@ export const RESEARCH_PAPERS = [
   },
   {
     id: 'medigo-2025',
+    pdfFile: 'research/medigo-business-plan.pdf',
     title: 'MediGO: Enhancing Patient Care with Intelligent Automation',
     shortTitle: 'MediGO: Healthcare Robotics Business Plan',
     category: 'Business & Robotics',
@@ -101,6 +105,7 @@ export const RESEARCH_PAPERS = [
   },
   {
     id: 'singkamas-coagulant-2024',
+    pdfFile: 'research/singkamas-wastewater.pdf',
     title:
       'Singkamas (Pachyrhizus erosus) Plant Extract as Coagulant in Carwash Wastewater Treatment',
     shortTitle: 'Singkamas Extract as Wastewater Coagulant',
@@ -128,6 +133,7 @@ export const RESEARCH_PAPERS = [
   },
   {
     id: 'sipag-at-tiyaga-2024',
+    pdfFile: 'research/sipag-at-tiyaga.pdf',
     title:
       'Sipag at Tiyaga: Lived Experiences of Working Students in Balancing their Academic and Work Life at Polytechnic University of the Philippines',
     shortTitle: 'Sipag at Tiyaga: Working Students at PUP',

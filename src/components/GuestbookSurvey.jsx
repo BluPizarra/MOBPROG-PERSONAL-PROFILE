@@ -46,16 +46,12 @@ const GuestbookSurvey = () => {
   };
 
   return (
-    <section
-      id="guestbook"
-      aria-labelledby="guestbook-heading"
-      className="section-anchor space-y-5"
-    >
+    <section aria-labelledby="guestbook-heading" className="space-y-6">
       <div className="border-b border-[var(--border)] pb-4">
-        <h2 id="guestbook-heading" className="fluid-h2 font-bold text-[var(--heading)]">
+        <h1 id="guestbook-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
           Portfolio Survey &amp; Guestbook
-        </h2>
-        <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)]">
+        </h1>
+        <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)] sm:text-base">
           Leave structured feedback on layout clarity, navigation, or project documentation. Entries preview live in your current browser session only and are not saved to a database.
         </p>
       </div>
@@ -140,7 +136,7 @@ const GuestbookSurvey = () => {
               >
                 <option value="Projects">GitHub Projects</option>
                 <option value="Research">Research Papers</option>
-                <option value="Certifications">Certifications</option>
+                <option value="Experience">Experience &amp; Certifications</option>
                 <option value="Gear">Workstation Gear</option>
                 <option value="Gallery">Visual Gallery</option>
               </Select>
@@ -172,9 +168,9 @@ const GuestbookSurvey = () => {
 
         <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-5">
           <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-            <h3 className="text-base font-bold text-[var(--heading)]">
+            <h2 className="text-base font-bold text-[var(--heading)]">
               Session Entries
-            </h3>
+            </h2>
             <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
               {entries.length} posted
             </span>

@@ -3,12 +3,12 @@ import { Badge } from './ui/Badge';
 import { buttonVariants } from './ui/buttonVariants';
 
 const GearSection = () => (
-  <section id="gear" aria-labelledby="gear-heading" className="section-anchor space-y-5">
+  <section aria-labelledby="gear-heading" className="space-y-6">
     <div className="border-b border-[var(--border)] pb-4">
-      <h2 id="gear-heading" className="fluid-h2 font-bold text-[var(--heading)]">
+      <h1 id="gear-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
         Workstation &amp; Everyday Gear
-      </h2>
-      <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)]">
+      </h1>
+      <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)] sm:text-base">
         Hardware used for daily software development, UI viewport verification, campus coursework, and portable power.
       </p>
     </div>
@@ -39,9 +39,9 @@ const GearSection = () => (
                 </span>
               </div>
 
-              <h3 className="text-lg font-bold leading-snug text-[var(--heading)]">
+              <h2 className="text-lg font-bold leading-snug text-[var(--heading)]">
                 {item.name}
-              </h3>
+              </h2>
 
               <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                 {item.summary}

@@ -41,7 +41,6 @@ const mergeGithubWithCurated = (apiRepos) => {
     };
   });
 
-  // Include any additional public GitHub repos not already in curated list
   const curatedKeys = new Set(
     CURATED_PROJECTS.map((p) => p.repoName.toLowerCase())
   );
@@ -65,6 +64,7 @@ const mergeGithubWithCurated = (apiRepos) => {
           : repo.language === 'HTML' || repo.language === 'JavaScript'
             ? 'Web & UI'
             : 'Algorithms & Software',
+      image: 'projects/mobprog-personal-profile.jpg',
       summary: repo.description || 'Public repository from @BluPizarra on GitHub.',
       techStack: [repo.language || 'Source Code', ...(repo.topics || []).slice(0, 3)],
       isCompleted: true,
@@ -85,9 +85,7 @@ const mergeGithubWithCurated = (apiRepos) => {
 };
 
 const ProjectsSection = () => {
-  const [projects, setProjects] = useState(() =>
-    mergeGithubWithCurated([])
-  );
+  const [projects, setProjects] = useState(() => mergeGithubWithCurated([]));
   const [status, setStatus] = useState('loading');
   const [errorMsg, setErrorMsg] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -162,18 +160,14 @@ const ProjectsSection = () => {
   };
 
   return (
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      className="section-anchor space-y-5"
-    >
+    <section aria-labelledby="projects-heading" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
-          <h2 id="projects-heading" className="fluid-h2 font-bold text-[var(--heading)]">
+          <h1 id="projects-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
             GitHub Projects
-          </h2>
-          <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)]">
-            Live public repositories from @BluPizarra synced via the GitHub API alongside USERDES, WEBPROG, MOBPROG, DASTRUC, and embedded hardware builds.
+          </h1>
+          <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)] sm:text-base">
+            Live public repositories from @BluPizarra paired with application previews and course tags.
           </p>
         </div>
 
@@ -187,7 +181,6 @@ const ProjectsSection = () => {
         </div>
       </div>
 
-      {/* Loading / Error State Banner */}
       {status === 'loading' && (
         <div
           role="status"
@@ -211,7 +204,6 @@ const ProjectsSection = () => {
         </div>
       )}
 
-      {/* Search & Category Controls */}
       <div className="flex flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="w-full lg:max-w-xs">
           <Label htmlFor="project-search-input">Search repositories</Label>
@@ -247,7 +239,6 @@ const ProjectsSection = () => {
         </div>
       </div>
 
-      {/* Project Grid or Empty State */}
       {visibleProjects.length > 0 ? (
         <div
           className={`grid grid-cols-1 gap-5 md:grid-cols-2 ${
@@ -257,68 +248,83 @@ const ProjectsSection = () => {
           {visibleProjects.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--control-border)]"
+              className="flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] transition-colors duration-150 hover:border-[var(--control-border)]"
             >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="slate">{project.course}</Badge>
-                    <Badge
-                      variant={project.isCompleted ? 'statusDone' : 'statusActive'}
-                    >
-                      {project.isCompleted ? 'Completed' : 'Active Lab'}
-                    </Badge>
+              {project.image && (
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[#ffffff]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${project.image}`}
+                    alt={`${project.title} preview screenshot`}
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              )}
+
+              <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="slate">{project.course}</Badge>
+                      <Badge
+                        variant={project.isCompleted ? 'statusDone' : 'statusActive'}
+                      >
+                        {project.isCompleted ? 'Completed' : 'Active Lab'}
+                      </Badge>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {project.updatedAt}
+                    </span>
                   </div>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {project.updatedAt}
-                  </span>
+
+                  <h2 className="text-lg font-bold leading-snug text-[var(--heading)]">
+                    {project.title}
+                  </h2>
+
+                  <p className="text-sm leading-relaxed text-[var(--text)]">
+                    {project.summary}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <Badge key={tech} variant="default">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
 
-                <h3 className="text-lg font-bold leading-snug text-[var(--heading)]">
-                  {project.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => handleSelectProject(project)}
+                  >
+                    Inspect Details
+                  </Button>
 
-                <p className="text-sm leading-relaxed text-[var(--text)]">
-                  {project.summary}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <Badge key={tech} variant="default">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-3.5">
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => handleSelectProject(project)}
-                >
-                  Inspect Details
-                </Button>
-
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
-                >
-                  GitHub Repo
-                </a>
-
-                {project.liveUrl && (
                   <a
-                    href={project.liveUrl}
+                    href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                    className={buttonVariants({ variant: 'outline', size: 'sm' })}
                   >
-                    Live Demo
+                    GitHub Repo
                   </a>
-                )}
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -328,9 +334,9 @@ const ProjectsSection = () => {
           role="status"
           className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
         >
-          <h3 className="text-lg font-bold text-[var(--heading)]">
+          <h2 className="text-lg font-bold text-[var(--heading)]">
             No matching repositories
-          </h3>
+          </h2>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             No repositories matched &ldquo;{searchTerm.trim()}&rdquo; in {categoryFilter}.
           </p>
@@ -342,11 +348,11 @@ const ProjectsSection = () => {
         </div>
       )}
 
-      {/* Portal Modal for Project Details */}
       <Dialog
         isOpen={Boolean(selectedProject)}
         onClose={() => setSelectedProject(null)}
         labelledBy="project-detail-title"
+        maxWidth="max-w-2xl"
       >
         {selectedProject && (
           <>
@@ -369,6 +375,18 @@ const ProjectsSection = () => {
             </div>
 
             <div className="space-y-4 p-5 text-sm leading-relaxed">
+              {selectedProject.image && (
+                <div className="overflow-hidden rounded-md border border-[var(--border)] bg-[#ffffff]">
+                  <img
+                    src={`${import.meta.env.BASE_URL}${selectedProject.image}`}
+                    alt={`${selectedProject.title} preview`}
+                    width="1200"
+                    height="750"
+                    className="aspect-[16/10] w-full object-cover object-top"
+                  />
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant={

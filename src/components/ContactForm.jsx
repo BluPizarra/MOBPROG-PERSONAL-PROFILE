@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { PROFILE } from '../data/profile';
 import Button from './ui/Button';
+import { buttonVariants } from './ui/buttonVariants';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/Card';
 import Input from './ui/Input';
 import { Label } from './ui/Label';
@@ -17,6 +18,7 @@ const INITIAL_FORM_DATA = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${PROFILE.email}`;
 
 const validateFields = (data) => {
   const errors = {};
@@ -38,7 +40,9 @@ const ContactForm = () => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [fieldErrors, setFieldErrors] = useState({});
   const [hasSubmittedError, setHasSubmittedError] = useState(false);
-  const [submittedDetails, setSubmittedDetails] = useState(null);
+  const [sendState, setSendState] = useState('idle');
+  const [sendFeedback, setSendFeedback] = useState('');
+  const [lastPayload, setLastPayload] = useState(null);
 
   const nameInputRef = useRef(null);
   const emailInputRef = useRef(null);
@@ -70,18 +74,21 @@ const ContactForm = () => {
     setFormData(INITIAL_FORM_DATA);
     setFieldErrors({});
     setHasSubmittedError(false);
-    setSubmittedDetails(null);
+    setSendState('idle');
+    setSendFeedback('');
+    setLastPayload(null);
     nameInputRef.current?.focus();
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const errors = validateFields(formData);
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setHasSubmittedError(true);
-      setSubmittedDetails(null);
+      setSendState('idle');
+      setSendFeedback('');
       window.requestAnimationFrame(() => {
         errorSummaryRef.current?.focus();
       });
@@ -90,10 +97,47 @@ const ContactForm = () => {
 
     setFieldErrors({});
     setHasSubmittedError(false);
-    setSubmittedDetails({
-      ...formData,
-      submittedAt: new Date().toLocaleTimeString(),
-    });
+    setSendState('sending');
+    setSendFeedback('');
+    setLastPayload({ ...formData });
+
+    try {
+      const response = await fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          _replyto: formData.email.trim(),
+          _subject: `[Portfolio] ${formData.inquiryType} from ${formData.name.trim()}`,
+          inquiryType: formData.inquiryType,
+          preferredChannel: formData.contactMethod,
+          resumeRequested: formData.requestResume ? 'Yes' : 'No',
+          message: formData.message.trim(),
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success === 'false' || result.success === false) {
+        throw new Error(result.message || `Email relay returned status ${response.status}`);
+      }
+
+      setSendState('sent');
+      setSendFeedback(
+        `Email dispatched to ${PROFILE.email} (${new Date().toLocaleTimeString()}).`
+      );
+      setFormData(INITIAL_FORM_DATA);
+    } catch (err) {
+      setSendState('error');
+      setSendFeedback(
+        err instanceof Error
+          ? err.message
+          : 'Unable to dispatch via email relay right now.'
+      );
+    }
   };
 
   const focusFieldById = (id) => {
@@ -108,18 +152,22 @@ const ContactForm = () => {
     fieldErrors.message && { id: 'contact-message', label: fieldErrors.message },
   ].filter(Boolean);
 
+  const fallbackMailto = lastPayload
+    ? `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+        `[Portfolio] ${lastPayload.inquiryType} from ${lastPayload.name}`
+      )}&body=${encodeURIComponent(
+        `From: ${lastPayload.name} (${lastPayload.email})\nPreferred Channel: ${lastPayload.contactMethod}\n\n${lastPayload.message}`
+      )}`
+    : `mailto:${PROFILE.email}`;
+
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="section-anchor space-y-5"
-    >
+    <section aria-labelledby="contact-heading" className="space-y-6">
       <div className="border-b border-[var(--border)] pb-4">
-        <h2 id="contact-heading" className="fluid-h2 font-bold text-[var(--heading)]">
-          Contact &amp; Inquiries
-        </h2>
-        <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)]">
-          Reach out for software development internships, frontend engineering projects, or academic collaborations.
+        <h1 id="contact-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
+          Email Me &amp; Inquiries
+        </h1>
+        <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)] sm:text-base">
+          Send an email directly to {PROFILE.email} for internships, software projects, or academic collaborations.
         </p>
       </div>
 
@@ -173,9 +221,9 @@ const ContactForm = () => {
         <Card className="lg:col-span-8">
           <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
             <div>
-              <CardTitle>Send a Message</CardTitle>
+              <CardTitle>Send Direct Email</CardTitle>
               <p className="mt-1 text-sm text-[var(--text-muted)]">
-                Required fields are validated before submission.
+                Dispatches via FormSubmit AJAX directly to {PROFILE.email}.
               </p>
             </div>
 
@@ -198,9 +246,9 @@ const ContactForm = () => {
                   aria-labelledby="contact-error-summary-title"
                   className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
                 >
-                  <h3 id="contact-error-summary-title" className="font-bold">
+                  <h2 id="contact-error-summary-title" className="font-bold">
                     Please fix the following before sending:
-                  </h3>
+                  </h2>
                   <ul className="mt-2 list-disc space-y-1 pl-5">
                     {errorEntries.map((err) => (
                       <li key={err.id}>
@@ -354,35 +402,45 @@ const ContactForm = () => {
               </div>
 
               <div className="flex flex-wrap gap-3 pt-1">
-                <Button type="submit" variant="primary">
-                  Send Inquiry
+                <Button
+                  type="submit"
+                  variant="primary"
+                  disabled={sendState === 'sending'}
+                >
+                  {sendState === 'sending' ? 'Sending Email...' : 'Send Email'}
                 </Button>
-                <Button type="button" variant="outline" onClick={handleReset}>
+                <a
+                  href={fallbackMailto}
+                  className={buttonVariants({ variant: 'outline' })}
+                >
+                  Open Mail Client
+                </a>
+                <Button type="button" variant="ghost" onClick={handleReset}>
                   Clear Form
                 </Button>
               </div>
 
-              {submittedDetails && (
+              {sendState === 'sent' && (
                 <div
                   role="status"
                   aria-live="polite"
                   className="rounded-md border border-[var(--success-border)] bg-[var(--success-bg)] p-4 text-sm text-[var(--success-text)]"
                 >
-                  <p className="font-bold">
-                    Inquiry Validated ({submittedDetails.submittedAt})
-                  </p>
+                  <p className="font-bold">Email Sent</p>
+                  <p className="mt-1">{sendFeedback}</p>
+                </div>
+              )}
+
+              {sendState === 'error' && (
+                <div
+                  role="alert"
+                  className="rounded-md border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
+                >
+                  <p className="font-bold">Email Relay Issue</p>
                   <p className="mt-1">
-                    Thank you, <strong>{submittedDetails.name}</strong> (
-                    {submittedDetails.email}). Purpose:{' '}
-                    <strong>{submittedDetails.inquiryType}</strong>, reply via{' '}
-                    <strong>{submittedDetails.contactMethod}</strong>. For immediate email delivery, click{' '}
-                    <a
-                      href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
-                        `[Portfolio] ${submittedDetails.inquiryType} from ${submittedDetails.name}`
-                      )}&body=${encodeURIComponent(submittedDetails.message)}`}
-                      className="font-bold underline"
-                    >
-                      open in mail client
+                    {sendFeedback}. You can send the pre-filled message immediately via{' '}
+                    <a href={fallbackMailto} className="font-bold underline">
+                      your default email app
                     </a>
                     .
                   </p>

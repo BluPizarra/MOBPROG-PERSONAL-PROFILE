@@ -1,34 +1,27 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { ThemeContext } from '../context/themeContextValue';
 import { PROFILE } from '../data/profile';
 import navStyles from './SidebarNav.module.css';
 
 const NAV_GROUPS = [
   {
-    groupLabel: 'Profile',
+    groupLabel: 'Portfolio',
     items: [
-      { id: 'hero', label: 'Overview', route: '/' },
-      { id: 'stack', label: 'Stack', route: '/' },
-      { id: 'skills', label: 'Skills', route: '/' },
-    ],
-  },
-  {
-    groupLabel: 'Work & Proof',
-    items: [
-      { id: 'projects', label: 'Projects', route: '/' },
-      { id: 'research', label: 'Research', route: '/' },
-      { id: 'certifications', label: 'Certifications', route: '/' },
-      { id: 'gear', label: 'Gear', route: '/' },
-      { id: 'gallery', label: 'Gallery', route: '/' },
+      { to: '/gear', label: 'Gear' },
+      { to: '/gallery', label: 'Gallery' },
+      { to: '/research', label: 'Research' },
+      { to: '/projects', label: 'Projects' },
+      { to: '/stack', label: 'Stack' },
+      { to: '/experience', label: 'Experience' },
     ],
   },
   {
     groupLabel: 'Connect',
     items: [
-      { id: 'guestbook', label: 'Guestbook', route: '/' },
-      { id: 'contact', label: 'Contact', route: '/' },
-      { id: 'resources', label: 'Credits', route: '/' },
+      { to: '/guestbook', label: 'Guestbook' },
+      { to: '/contact', label: 'Contact' },
+      { to: '/credits', label: 'Credits' },
     ],
   },
 ];
@@ -66,14 +59,14 @@ const MoonIcon = () => (
   </svg>
 );
 
-const MenuIcon = ({ open }) => (
+const HamburgerIcon = ({ open }) => (
   <svg
-    width="18"
-    height="18"
+    width="20"
+    height="20"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth="2.2"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
@@ -86,13 +79,11 @@ const MenuIcon = ({ open }) => (
   </svg>
 );
 
-const SidebarNav = ({ activeSection, onNavigateSection }) => {
+const SidebarNav = () => {
   const { state, dispatch } = useContext(ThemeContext);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuTriggerRef = useRef(null);
   const closeDrawerButtonRef = useRef(null);
-  const location = useLocation();
-  const navigate = useNavigate();
 
   const avatarSrc = `${import.meta.env.BASE_URL}profile-portrait.jpg`;
   const themeText = state.darkMode ? 'Dark Mode' : 'Light Mode';
@@ -125,21 +116,6 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
     };
   }, [drawerOpen]);
 
-  const handleNavClick = (event, item) => {
-    event.preventDefault();
-    setDrawerOpen(false);
-
-    if (location.pathname !== '/') {
-      navigate('/');
-      window.setTimeout(() => {
-        onNavigateSection(item.id);
-      }, 60);
-      return;
-    }
-
-    onNavigateSection(item.id);
-  };
-
   const renderGroups = () => (
     <div className="flex-1 space-y-5 overflow-y-auto px-3.5 py-4">
       {NAV_GROUPS.map((group) => (
@@ -148,23 +124,19 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
             {group.groupLabel}
           </p>
           <ul className="space-y-1">
-            {group.items.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={(event) => handleNavClick(event, item)}
-                    className={`${navStyles.navLink} ${
-                      isActive ? navStyles.navLinkActive : ''
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              );
-            })}
+            {group.items.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setDrawerOpen(false)}
+                  className={({ isActive }) =>
+                    `${navStyles.navLink} ${isActive ? navStyles.navLinkActive : ''}`
+                  }
+                >
+                  <span>{item.label}</span>
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </div>
       ))}
@@ -176,10 +148,14 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
       {/* Desktop Fixed Side Navigation */}
       <aside className={navStyles.desktopRail} aria-label="Sidebar navigation">
         <div className="border-b border-[var(--rail-border)] px-4 py-4">
-          <a
-            href="#hero"
-            onClick={(event) => handleNavClick(event, { id: 'hero' })}
-            className={navStyles.brandButton}
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `${navStyles.brandButton} w-full rounded-md px-2 py-1.5 ${
+                isActive ? 'bg-[var(--rail-surface)]' : ''
+              }`
+            }
           >
             <img
               src={avatarSrc}
@@ -193,13 +169,13 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
                 {PROFILE.displayName}
               </span>
               <span className="block font-mono text-[11px] font-medium text-[#bdc3c7]">
-                {PROFILE.handle} · APC
+                Overview · {PROFILE.handle}
               </span>
             </span>
-          </a>
+          </NavLink>
         </div>
 
-        <nav className="flex min-h-0 flex-1 flex-col" aria-label="Primary sections">
+        <nav className="flex min-h-0 flex-1 flex-col" aria-label="Primary pages">
           {renderGroups()}
 
           <div className="border-t border-[var(--rail-border)] p-3.5">
@@ -223,13 +199,9 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
         </nav>
       </aside>
 
-      {/* Mobile & Tablet Compact Top Bar */}
+      {/* Mobile & Tablet Compact Top Bar (icon-only hamburger per brief) */}
       <header className={navStyles.mobileBar}>
-        <a
-          href="#hero"
-          onClick={(event) => handleNavClick(event, { id: 'hero' })}
-          className={navStyles.brandButton}
-        >
+        <NavLink to="/" end className={navStyles.brandButton}>
           <img
             src={avatarSrc}
             alt="Portrait of Bludylan Cyrus Pizarra"
@@ -240,7 +212,7 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
           <span className="truncate text-sm font-bold text-[#ecf0f1]">
             {PROFILE.displayName}
           </span>
-        </a>
+        </NavLink>
 
         <div className="flex items-center gap-2">
           <button
@@ -261,10 +233,9 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
             aria-controls="mobile-side-drawer"
             aria-label="Open navigation menu"
             onClick={() => setDrawerOpen(true)}
-            className={navStyles.menuTrigger}
+            className={navStyles.compactSwitch}
           >
-            <MenuIcon open={false} />
-            <span>Menu</span>
+            <HamburgerIcon open={false} />
           </button>
         </div>
       </header>
@@ -286,14 +257,17 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[var(--rail-border)] px-4 py-3.5">
-              <div className="min-w-0">
+              <NavLink
+                to="/"
+                end
+                onClick={() => setDrawerOpen(false)}
+                className="min-w-0 text-left no-underline"
+              >
                 <p className="truncate text-sm font-bold text-[#ecf0f1]">
                   {PROFILE.displayName}
                 </p>
-                <p className="font-mono text-xs text-[#bdc3c7]">
-                  {PROFILE.role}
-                </p>
-              </div>
+                <p className="font-mono text-xs text-[#bdc3c7]">Overview</p>
+              </NavLink>
               <button
                 ref={closeDrawerButtonRef}
                 type="button"
@@ -304,7 +278,7 @@ const SidebarNav = ({ activeSection, onNavigateSection }) => {
                 }}
                 className={navStyles.compactSwitch}
               >
-                <MenuIcon open />
+                <HamburgerIcon open />
               </button>
             </div>
 

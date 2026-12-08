@@ -6,6 +6,23 @@ import { Dialog } from './ui/Dialog';
 
 const GALLERY_FILTERS = ['All', 'Hardware & Systems', 'Database & Web', 'Photography'];
 
+const CloseXIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 6 6 18" />
+    <path d="M6 6l12 12" />
+  </svg>
+);
+
 const PictureGallery = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -28,17 +45,13 @@ const PictureGallery = () => {
   };
 
   return (
-    <section
-      id="gallery"
-      aria-labelledby="gallery-heading"
-      className="section-anchor space-y-5"
-    >
+    <section aria-labelledby="gallery-heading" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
-          <h2 id="gallery-heading" className="fluid-h2 font-bold text-[var(--heading)]">
+          <h1 id="gallery-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
             Visual Gallery
-          </h2>
-          <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)]">
+          </h1>
+          <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)] sm:text-base">
             Schematics, database normalization diagrams, and field photography from coursework and web assignments.
           </p>
         </div>
@@ -89,9 +102,9 @@ const PictureGallery = () => {
                     {item.category}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-[var(--heading)]">
+                <h2 className="text-base font-bold text-[var(--heading)]">
                   {item.title}
-                </h3>
+                </h2>
                 <p className="text-xs leading-relaxed text-[var(--text-muted)]">
                   {item.caption}
                 </p>
@@ -126,9 +139,14 @@ const PictureGallery = () => {
                   {activePhoto.title}
                 </h3>
               </div>
-              <Button variant="outline" size="sm" onClick={() => setSelectedIndex(null)}>
-                Close
-              </Button>
+              <button
+                type="button"
+                aria-label="Close picture preview"
+                onClick={() => setSelectedIndex(null)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--rail-muted)] bg-[var(--rail-surface)] text-[#ecf0f1] transition-colors hover:bg-[#ecf0f1] hover:text-[#2c3e50]"
+              >
+                <CloseXIcon />
+              </button>
             </div>
 
             <div className="space-y-4 p-5">

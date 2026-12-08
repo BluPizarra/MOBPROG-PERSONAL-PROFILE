@@ -20,6 +20,22 @@ const QuestionIcon = () => (
   </svg>
 );
 
+const ArrowUpIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m18 15-6-6-6 6" />
+  </svg>
+);
+
 const ChevronIcon = ({ expanded }) => (
   <svg
     width="16"
@@ -72,8 +88,12 @@ const FaqAskBot = () => {
     setOpenFaqId((prev) => (prev === id ? null : id));
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // CSS-in-JS accent styling synced with active light/dark theme
-  const triggerStyle = {
+  const primaryDockStyle = {
     backgroundColor: state.darkMode ? '#ecf0f1' : '#2c3e50',
     color: state.darkMode ? '#2c3e50' : '#ecf0f1',
     borderColor: state.darkMode ? '#bdc3c7' : '#34495e',
@@ -82,14 +102,14 @@ const FaqAskBot = () => {
 
   return (
     <aside
-      aria-label="Portfolio Frequently Asked Questions"
-      className="fixed bottom-4 right-4 z-[80] flex flex-col items-end gap-3"
+      aria-label="Quick navigation and Frequently Asked Questions"
+      className="fixed bottom-4 right-4 z-[80] flex flex-col items-end gap-2.5"
     >
       {isOpen && (
         <section
           id="ask-faq-drawer"
           aria-labelledby="ask-faq-title"
-          className="flex max-h-[75dvh] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-modal)]"
+          className="flex max-h-[70dvh] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-modal)]"
         >
           <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--rail-bg)] px-4 py-3 text-[var(--rail-text)]">
             <div>
@@ -144,18 +164,30 @@ const FaqAskBot = () => {
         </section>
       )}
 
-      <button
-        ref={triggerRef}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls="ask-faq-drawer"
-        onClick={() => setIsOpen((prev) => !prev)}
-        style={triggerStyle}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-bold transition-transform duration-150 hover:opacity-95"
-      >
-        <QuestionIcon />
-        <span>{isOpen ? 'Hide FAQ' : 'Ask FAQ'}</span>
-      </button>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[var(--control-border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-semibold text-[var(--text)] shadow-[var(--shadow-elevated)] transition-colors duration-150 hover:bg-[var(--surface-alt)]"
+        >
+          <ArrowUpIcon />
+          <span>Top</span>
+        </button>
+
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls="ask-faq-drawer"
+          onClick={() => setIsOpen((prev) => !prev)}
+          style={primaryDockStyle}
+          className="inline-flex min-h-11 items-center gap-2 rounded-md border px-4 py-2.5 text-sm font-bold transition-transform duration-150 hover:opacity-95"
+        >
+          <QuestionIcon />
+          <span>{isOpen ? 'Hide FAQ' : 'Ask FAQ'}</span>
+        </button>
+      </div>
     </aside>
   );
 };

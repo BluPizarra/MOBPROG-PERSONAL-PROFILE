@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { RESEARCH_PAPERS } from '../data/research';
 import { Badge } from './ui/Badge';
 import Button from './ui/Button';
+import { buttonVariants } from './ui/buttonVariants';
 import { Dialog } from './ui/Dialog';
 
 const RESEARCH_CATEGORIES = [
@@ -15,6 +16,7 @@ const RESEARCH_CATEGORIES = [
 const ResearchSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePaper, setActivePaper] = useState(null);
+  const [activePdfPaper, setActivePdfPaper] = useState(null);
 
   const visiblePapers = useMemo(() => {
     if (selectedCategory === 'All') return RESEARCH_PAPERS;
@@ -22,14 +24,14 @@ const ResearchSection = () => {
   }, [selectedCategory]);
 
   return (
-    <section id="research" aria-labelledby="research-heading" className="section-anchor space-y-5">
+    <section aria-labelledby="research-heading" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
         <div>
-          <h2 id="research-heading" className="fluid-h2 font-bold text-[var(--heading)]">
-            Research Papers &amp; Academic Studies
-          </h2>
-          <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)]">
-            Six completed research manuscripts spanning quantitative regression modeling, projectile kinematics, hospital robotics, environmental STEM, and qualitative inquiry.
+          <h1 id="research-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
+            Research Papers &amp; Academic Work
+          </h1>
+          <p className="mt-1 max-w-[65ch] text-sm text-[var(--text-muted)] sm:text-base">
+            View the full PDF manuscripts directly in-browser or inspect abstracts, proponents, and key findings across six completed studies.
           </p>
         </div>
 
@@ -52,59 +54,71 @@ const ResearchSection = () => {
       </div>
 
       <div className="space-y-4">
-        {visiblePapers.map((paper, index) => (
-          <article
-            key={paper.id}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--control-border)]"
-          >
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="slate">{paper.category}</Badge>
-                  <Badge variant="muted">{paper.date}</Badge>
-                  <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {paper.institution} · {paper.course}
-                  </span>
+        {visiblePapers.map((paper) => {
+          const pdfUrl = `${import.meta.env.BASE_URL}${paper.pdfFile}`;
+          return (
+            <article
+              key={paper.id}
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 transition-colors duration-150 hover:border-[var(--control-border)]"
+            >
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="slate">{paper.category}</Badge>
+                    <Badge variant="muted">{paper.date}</Badge>
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {paper.institution} · {paper.course}
+                    </span>
+                  </div>
+
+                  <h2 className="text-lg font-bold leading-snug text-[var(--heading)]">
+                    {paper.title}
+                  </h2>
+
+                  <p className="max-w-[75ch] text-sm leading-relaxed text-[var(--text)]">
+                    {paper.abstract}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {paper.tags.map((tag) => (
+                      <Badge key={tag} variant="default">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
 
-                <h3 className="text-lg font-bold leading-snug text-[var(--heading)]">
-                  {index === 0 && selectedCategory === 'All'
-                    ? paper.title
-                    : paper.title}
-                </h3>
-
-                <p className="max-w-[75ch] text-sm leading-relaxed text-[var(--text)]">
-                  {paper.abstract}
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {paper.tags.map((tag) => (
-                    <Badge key={tag} variant="default">
-                      {tag}
-                    </Badge>
-                  ))}
+                <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-end">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => setActivePdfPaper(paper)}
+                  >
+                    View Paper (PDF)
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setActivePaper(paper)}
+                  >
+                    Read Findings
+                  </Button>
+                  <a
+                    href={pdfUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+                  >
+                    Open Tab
+                  </a>
                 </div>
               </div>
-
-              <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
-                <Button
-                  variant="outline"
-                  size="md"
-                  onClick={() => setActivePaper(paper)}
-                >
-                  Read Findings
-                </Button>
-                <span className="font-mono text-xs text-[var(--text-muted)]">
-                  {paper.authors.length === 1
-                    ? 'Sole Author'
-                    : `${paper.authors.length} Co-Authors`}
-                </span>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
+      {/* Abstract & Key Findings Modal */}
       <Dialog
         isOpen={Boolean(activePaper)}
         onClose={() => setActivePaper(null)}
@@ -172,6 +186,89 @@ const ResearchSection = () => {
                 <p className="mt-1.5 text-[var(--text-muted)]">
                   {activePaper.authors.join(' · ')}
                 </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3 border-t border-[var(--border)] pt-4">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => {
+                    const target = activePaper;
+                    setActivePaper(null);
+                    setActivePdfPaper(target);
+                  }}
+                >
+                  View Full PDF
+                </Button>
+                <a
+                  href={`${import.meta.env.BASE_URL}${activePaper.pdfFile}`}
+                  download
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                >
+                  Download PDF
+                </a>
+              </div>
+            </div>
+          </>
+        )}
+      </Dialog>
+
+      {/* Embedded PDF Document Viewer Modal */}
+      <Dialog
+        isOpen={Boolean(activePdfPaper)}
+        onClose={() => setActivePdfPaper(null)}
+        labelledBy="research-pdf-title"
+        maxWidth="max-w-4xl"
+      >
+        {activePdfPaper && (
+          <>
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--rail-bg)] px-5 py-3.5 text-[var(--rail-text)]">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[var(--rail-muted)]">
+                  {activePdfPaper.course} · {activePdfPaper.date}
+                </p>
+                <h3 id="research-pdf-title" className="truncate text-base font-bold">
+                  {activePdfPaper.shortTitle}
+                </h3>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={`${import.meta.env.BASE_URL}${activePdfPaper.pdfFile}`}
+                  download
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                >
+                  Download
+                </a>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setActivePdfPaper(null)}
+                >
+                  Close
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-3 p-4">
+              <iframe
+                src={`${import.meta.env.BASE_URL}${activePdfPaper.pdfFile}`}
+                title={`${activePdfPaper.title} PDF Preview`}
+                width="100%"
+                height="620"
+                className="h-[68dvh] w-full rounded-md border border-[var(--border)] bg-white"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                <span>
+                  If your browser blocks embedded PDFs, open the manuscript directly in a new tab.
+                </span>
+                <a
+                  href={`${import.meta.env.BASE_URL}${activePdfPaper.pdfFile}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[var(--heading)] underline underline-offset-4"
+                >
+                  Open Full PDF in New Tab
+                </a>
               </div>
             </div>
           </>

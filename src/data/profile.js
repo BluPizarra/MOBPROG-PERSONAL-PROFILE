@@ -19,7 +19,41 @@ export const PROFILE = {
     'Building web applications, relational database schemas, graph routing utilities, and 74xx TTL embedded hardware projects.',
   bio: 'Second-year BS Information Technology student at Asia Pacific College focusing on frontend architecture, relational database design, user interface systems, and embedded hardware logic.',
   languages: ['English (Fluent)', 'Filipino (Native)'],
+  serviceHeadline: 'Frontend Engineering, Database Modeling & Embedded Systems',
+  serviceSubheadline:
+    'Building accessible React web interfaces, normalized MySQL architectures, Python graph tools, and 74xx digital hardware systems.',
 };
+
+export const SERVICES_OFFERED = [
+  {
+    id: 'svc-frontend',
+    title: 'Web & React Interface Development',
+    scope: 'React 19 · Vite · Tailwind CSS · Sass',
+    description:
+      'Responsive single-page applications, modular component architectures, interactive modals, and client-side API integration.',
+  },
+  {
+    id: 'svc-ux',
+    title: 'UI/UX Prototyping & Accessibility Audits',
+    scope: 'Figma · WCAG AA · Responsive Design',
+    description:
+      'User-centered layout prototyping, keyboard navigation flows, focus management, and cross-breakpoint verification.',
+  },
+  {
+    id: 'svc-database',
+    title: 'Relational Databases & Algorithm Tools',
+    scope: 'MySQL (3NF) · Python · Java OOP',
+    description:
+      'Normalized relational schema design, Entity-Relationship modeling, graph shortest-path planners, and CLI utilities.',
+  },
+  {
+    id: 'svc-embedded',
+    title: 'Embedded Prototyping & Digital Logic',
+    scope: 'Arduino Uno · C++ · 74xx TTL Logic',
+    description:
+      'Karnaugh-minimized combinational logic sequencers, PWM motor and LED control, and I2C sensor monitoring.',
+  },
+];
 
 export const STACK_CATEGORIES = [
   {
