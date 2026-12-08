@@ -2,9 +2,10 @@ import { useMemo, useState } from 'react';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { Badge } from './ui/Badge';
 import Button from './ui/Button';
+import { buttonVariants } from './ui/buttonVariants';
 import { Dialog } from './ui/Dialog';
 
-const GALLERY_FILTERS = ['All', 'Hardware & Systems', 'Database & Web', 'Photography'];
+const GALLERY_FILTERS = ['All', 'Island Escapes', 'Nightlife Hotspots'];
 
 const CloseXIcon = () => (
   <svg
@@ -26,6 +27,7 @@ const CloseXIcon = () => (
 const PictureGallery = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const [blogItem, setBlogItem] = useState(null);
 
   const visibleItems = useMemo(() => {
     if (activeCategory === 'All') return GALLERY_ITEMS;
@@ -51,8 +53,8 @@ const PictureGallery = () => {
           <h1 id="gallery-heading" className="fluid-h1 font-extrabold text-[var(--heading)]">
             Visual Gallery
           </h1>
-          <p className="mt-1 max-w-[62ch] text-sm text-[var(--text-muted)] sm:text-base">
-            Schematics, database normalization diagrams, and field photography from coursework and web assignments.
+          <p className="mt-1 max-w-[64ch] text-sm text-[var(--text-muted)] sm:text-base">
+            All 10 destination photographs and stories from the Blu Travel &amp; Nightlife Journal (WEBPROG Activity 3).
           </p>
         </div>
 
@@ -83,10 +85,10 @@ const PictureGallery = () => {
             key={item.id}
             className="flex flex-col justify-between overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
           >
-            <div className="aspect-[4/3] w-full overflow-hidden border-b border-[var(--border)] bg-[#ffffff]">
+            <div className="aspect-[5/4] w-full overflow-hidden border-b border-[var(--border)] bg-[#ffffff]">
               <img
                 src={`${import.meta.env.BASE_URL}${item.image}`}
-                alt={item.title}
+                alt={`${item.title} (${item.location}) photograph`}
                 width={item.width}
                 height={item.height}
                 loading="lazy"
@@ -94,12 +96,12 @@ const PictureGallery = () => {
               />
             </div>
 
-            <figcaption className="flex flex-1 flex-col justify-between gap-3 p-4">
+            <figcaption className="flex flex-1 flex-col justify-between gap-4 p-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="slate">{item.course}</Badge>
+                  <Badge variant="slate">{item.category}</Badge>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {item.category}
+                    {item.location}
                   </span>
                 </div>
                 <h2 className="text-base font-bold text-[var(--heading)]">
@@ -110,18 +112,28 @@ const PictureGallery = () => {
                 </p>
               </div>
 
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setSelectedIndex(idx)}
-              >
-                Open Full View
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setSelectedIndex(idx)}
+                >
+                  Open Full View
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setBlogItem(item)}
+                >
+                  Read Blog
+                </Button>
+              </div>
             </figcaption>
           </figure>
         ))}
       </div>
 
+      {/* Full View Photo Lightbox Modal */}
       <Dialog
         isOpen={Boolean(activePhoto)}
         onClose={() => setSelectedIndex(null)}
@@ -133,27 +145,27 @@ const PictureGallery = () => {
             <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--rail-bg)] px-5 py-3.5 text-[var(--rail-text)]">
               <div className="min-w-0">
                 <p className="font-mono text-xs text-[var(--rail-muted)]">
-                  {activePhoto.course} · {selectedIndex + 1} of {visibleItems.length}
+                  {activePhoto.category} · {selectedIndex + 1} of {visibleItems.length}
                 </p>
                 <h3 id="gallery-modal-title" className="truncate text-base font-bold">
                   {activePhoto.title}
                 </h3>
               </div>
-                <button
-                  type="button"
-                  aria-label="Close picture preview"
-                  onClick={() => setSelectedIndex(null)}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:bg-[var(--surface-alt)]"
-                >
-                  <CloseXIcon />
-                </button>
+              <button
+                type="button"
+                aria-label="Close picture preview"
+                onClick={() => setSelectedIndex(null)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-alt)]"
+              >
+                <CloseXIcon />
+              </button>
             </div>
 
             <div className="space-y-4 p-5">
               <div className="overflow-hidden rounded-md border border-[var(--border)] bg-[#ffffff]">
                 <img
                   src={`${import.meta.env.BASE_URL}${activePhoto.image}`}
-                  alt={activePhoto.title}
+                  alt={`${activePhoto.title} (${activePhoto.location}) full resolution photograph`}
                   width={activePhoto.width}
                   height={activePhoto.height}
                   className="mx-auto max-h-[60dvh] w-auto object-contain"
@@ -166,8 +178,82 @@ const PictureGallery = () => {
                 <Button variant="outline" size="sm" onClick={() => handleStep(-1)}>
                   Previous Image
                 </Button>
-                <Button variant="outline" size="sm" onClick={() => handleStep(1)}>
-                  Next Image
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setBlogItem(activePhoto);
+                      setSelectedIndex(null);
+                    }}
+                  >
+                    Read Blog
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={() => handleStep(1)}>
+                    Next Image
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </Dialog>
+
+      {/* Read Blog Story Modal */}
+      <Dialog
+        isOpen={Boolean(blogItem)}
+        onClose={() => setBlogItem(null)}
+        labelledBy="gallery-blog-modal-title"
+        maxWidth="max-w-2xl"
+      >
+        {blogItem && (
+          <>
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] bg-[var(--rail-bg)] px-5 py-4 text-[var(--rail-text)]">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[var(--rail-muted)]">
+                  {blogItem.course} · {blogItem.location} · {blogItem.readTime}
+                </p>
+                <h3 id="gallery-blog-modal-title" className="text-lg font-bold">
+                  {blogItem.title}
+                </h3>
+                <p className="mt-0.5 font-mono text-xs text-[var(--rail-muted)]">
+                  {blogItem.tagline}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close blog article"
+                onClick={() => setBlogItem(null)}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md border border-[var(--control-border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-alt)]"
+              >
+                <CloseXIcon />
+              </button>
+            </div>
+
+            <div className="max-h-[70dvh] space-y-4 overflow-y-auto p-5 text-sm leading-relaxed text-[var(--text)]">
+              {blogItem.blogParagraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                <a
+                  href={blogItem.blogUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: 'primary', size: 'sm' })}
+                >
+                  Open Live Journal Article
+                </a>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const idx = visibleItems.findIndex((x) => x.id === blogItem.id);
+                    setBlogItem(null);
+                    if (idx !== -1) setSelectedIndex(idx);
+                  }}
+                >
+                  Open Full View
                 </Button>
               </div>
             </div>
