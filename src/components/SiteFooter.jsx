@@ -41,7 +41,7 @@ const SiteFooter = () => (
     </div>
 
     <div className="border-t border-[var(--border)] px-5 pb-20 pt-3 text-center font-mono text-xs text-[var(--text-muted)] lg:pb-4">
-      &copy; {CURRENT_YEAR} {PROFILE.displayName} · Built with React, Vite &amp; Tailwind CSS
+      &copy; {CURRENT_YEAR} {PROFILE.displayName}
     </div>
   </footer>
 );
