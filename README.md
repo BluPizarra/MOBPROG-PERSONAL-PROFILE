@@ -10,14 +10,14 @@
 
 ## Overview
 
-A responsive multi-page developer portfolio SPA featuring a desktop side navigation rail with direct `mailto:` contact, a compact icon-only mobile menu trigger, persistent monochrome Light/Dark mode switching, dynamic GitHub contribution and repository sync, six downloadable academic research papers, eighteen verified certifications with preview cards and LinkedIn verification links, a clean eight-item hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated email composer, and a lower-right Back to Top + FAQ Ask Bot dock.
+A responsive multi-page developer portfolio SPA featuring a desktop side navigation rail with direct `mailto:` contact, a compact icon-only mobile menu trigger, persistent monochrome Light/Dark mode switching, dynamic GitHub contribution and repository sync, seven downloadable academic research papers, eighteen verified certifications with preview cards and LinkedIn verification links, a clean eight-item hardware gear showcase, interactive visual gallery, session-only survey guestbook, validated email composer, and a lower-right Back to Top + FAQ Ask Bot dock.
 
 ## Features
 
 - **Multi-Page Side Navigation**: Dedicated routes for Overview, Gear, Gallery, Research, Projects, Stack, Certifications, Experience, Guestbook, Contact, and Credits, paired with an icon-only mobile drawer toggle and direct email link in the lower rail.
 - **Monochrome Light & Dark Mode**: High-contrast black-and-white theme backed by `ThemeContext` (`useReducer`), `useEffect`, and `localStorage`.
 - **Live GitHub Integration**: Fetches public repository metadata and live contribution history for `@BluPizarra` with loading, error, fallback, search (`useMemo`), and transition filtering (`useTransition`).
-- **Research & Certifications**: Six academic research papers with full PDF viewers and findings modals, plus eighteen verified credentials from Microsoft Learn, LinkedIn Learning, DataCamp, and The Linux Foundation with preview certificates and direct Visit links.
+- **Research & Certifications**: Seven academic research papers with full PDF viewers and findings modals, plus eighteen verified credentials from Microsoft Learn, LinkedIn Learning, DataCamp, and The Linux Foundation with preview certificates and direct Visit links.
 - **Interactive Modules**: Portal-based lightbox `PictureGallery`, session-only `GuestbookSurvey`, lazy-loaded `ContactForm` (`React.lazy` + `Suspense`), and lower-right `FaqAskBot` drawer.
 
 ## Local Development
