@@ -1,10 +1,10 @@
 # MOBPROG Personal Profile
 
-[![React](https://img.shields.io/badge/React-19-404258?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8-474E68?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-50577A?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Sass](https://img.shields.io/badge/Sass-1.89-6B728E?style=for-the-badge&logo=sass&logoColor=white)](https://sass-lang.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-404258?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![React](https://img.shields.io/badge/React-19-000000?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-141414?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-242424?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Sass](https://img.shields.io/badge/Sass-1.89-333333?style=for-the-badge&logo=sass&logoColor=white)](https://sass-lang.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-000000?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **Multi-page personal developer portfolio for Bludylan Cyrus Pizarra (`@BluPizarra`), built with React 19, Vite, Tailwind CSS, Sass, and React Router.**
 
